@@ -1,0 +1,185 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: rooms
+// Document ID: auto-generated or slug (e.g., "general")
+// Fields:
+//   - name: string (required, 1..40 chars) - Channel/room display name
+//   - description: string (required, 0..140 chars) - Short room topic
+//   - createdBy: string (required, immutable, == auth.uid) - Creator UID
+//   - createdByName: string (required, immutable, 1..50 chars) - Creator display name
+//   - createdAt: timestamp (required, immutable, == request.time) - Creation timestamp
+//   - lastMessageAt: timestamp (optional, == request.time) - Latest message timestamp
+//   - lastMessageText: string (optional, 0..200 chars) - Latest message preview
+//   - lastMessageBy: string (optional, 0..50 chars) - Latest sender display name
+//
+// Subcollection: rooms/{roomId}/messages
+// Document ID: auto-generated
+// Fields:
+//   - text: string (required, 1..2000 chars) - Message body
+//   - uid: string (required, immutable, == auth.uid) - Sender UID
+//   - authorName: string (required, immutable, 1..50 chars) - Sender display name
+//   - authorPhoto: string (required, immutable, 0..500 chars, empty or http(s) URL) - Avatar URL
+//   - createdAt: timestamp (required, immutable, == request.time) - Sent timestamp
+//   - editedAt: timestamp (optional, == request.time on edit) - Last edited timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidRoomSchema(data) {
+      return hasOnlyAllowedFields([
+          'name',
+          'description',
+          'createdBy',
+          'createdByName',
+          'createdAt',
+          'lastMessageAt',
+          'lastMessageText',
+          'lastMessageBy'
+        ]) &&
+        hasRequiredFields(['name', 'description', 'createdBy', 'createdByName', 'createdAt']) &&
+        validStringLength('name', 1, 40) &&
+        validStringLength('description', 0, 140) &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        validStringLength('createdByName', 1, 50) &&
+        data.createdAt is timestamp &&
+        (!('lastMessageAt' in data) || data.lastMessageAt is timestamp) &&
+        isValidOptionalString('lastMessageText', 0, 200) &&
+        isValidOptionalString('lastMessageBy', 0, 50);
+    }
+
+    function isValidRoomCreate(data) {
+      return isValidRoomSchema(data) &&
+        data.createdBy == request.auth.uid &&
+        data.createdAt == request.time &&
+        (!('lastMessageAt' in data) || data.lastMessageAt == request.time);
+    }
+
+    function isValidRoomMetadataUpdate() {
+      return resource.data.createdBy == request.auth.uid &&
+        areImmutableFieldsUnchanged(['createdBy', 'createdByName', 'createdAt']) &&
+        isValidRoomSchema(request.resource.data);
+    }
+
+    function isValidRoomLastMessageUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'lastMessageAt',
+          'lastMessageText',
+          'lastMessageBy'
+        ]) &&
+        isValidRoomSchema(request.resource.data) &&
+        request.resource.data.lastMessageAt == request.time &&
+        validStringLength('lastMessageText', 1, 200) &&
+        validStringLength('lastMessageBy', 1, 50);
+    }
+
+    function isValidMessageCreate(data) {
+      return hasOnlyAllowedFields(['text', 'uid', 'authorName', 'authorPhoto', 'createdAt']) &&
+        hasRequiredFields(['text', 'uid', 'authorName', 'authorPhoto', 'createdAt']) &&
+        data.uid == request.auth.uid &&
+        validStringLength('text', 1, 2000) &&
+        validStringLength('authorName', 1, 50) &&
+        data.authorPhoto is string &&
+        data.authorPhoto.size() <= 500 &&
+        (data.authorPhoto == '' || isValidUrl(data.authorPhoto)) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidMessageUpdate(data) {
+      return hasOnlyAllowedFields(['text', 'uid', 'authorName', 'authorPhoto', 'createdAt', 'editedAt']) &&
+        hasRequiredFields(['text', 'uid', 'authorName', 'authorPhoto', 'createdAt', 'editedAt']) &&
+        validStringLength('text', 1, 2000) &&
+        data.editedAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /rooms/{roomId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidRoomCreate(request.resource.data);
+      allow update: if isAuthenticated() && (isValidRoomMetadataUpdate() || isValidRoomLastMessageUpdate());
+      allow delete: if isAuthenticated() && resource.data.createdBy == request.auth.uid && roomId != 'general';
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated();
+        allow create: if isAuthenticated() &&
+          exists(/databases/$(database)/documents/rooms/$(roomId)) &&
+          uidUnchanged() &&
+          isValidMessageCreate(request.resource.data);
+        allow update: if isDocOwner() &&
+          uidNotModified() &&
+          areImmutableFieldsUnchanged(['uid', 'authorName', 'authorPhoto', 'createdAt']) &&
+          isValidMessageUpdate(request.resource.data);
+        allow delete: if isDocOwner();
+      }
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

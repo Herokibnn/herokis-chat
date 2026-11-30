@@ -61,7 +61,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
             id: d.id,
             text: data.text ?? '',
             uid: data.uid ?? '',
-            authorName: data.authorName ?? 'User',
+            authorName: data.authorName ?? 'Хэрэглэгч',
             authorPhoto: data.authorPhoto ?? '',
             createdAt: data.createdAt ?? null,
             editedAt: data.editedAt ?? null,
@@ -71,7 +71,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
         setLoading(false);
       },
       (err) => {
-        setError(err.message || 'Unable to load messages');
+        setError(err.message || 'Зурвас ачаалж чадсангүй');
         setLoading(false);
       }
     );
@@ -127,7 +127,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       await batch.commit();
     } catch (err) {
       setDraft(clampedText);
-      setError(err instanceof Error ? err.message : 'Failed to send message');
+      setError(err instanceof Error ? err.message : 'Зурвас илгээж чадсангүй');
     } finally {
       setSending(false);
     }
@@ -157,7 +157,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       setEditingId(null);
       setEditingText('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to edit message');
+      setError(err instanceof Error ? err.message : 'Зурвас засаж чадсангүй');
     } finally {
       setSavingEdit(false);
     }
@@ -167,7 +167,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
     try {
       await deleteDoc(doc(db, 'rooms', room.id, 'messages', messageId));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to delete message');
+      setError(err instanceof Error ? err.message : 'Зурвас устгаж чадсангүй');
     }
   }
 
@@ -182,7 +182,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
             type="button"
             onClick={onOpenSidebar}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[#aaa398] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de] lg:hidden"
-            aria-label="Open channels"
+            aria-label="Сувгууд нээх"
           >
             <Menu className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -205,10 +205,10 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
             type="button"
             onClick={() => void onDeleteRoom(room.id)}
             className="flex h-8 items-center gap-2 rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3 text-xs font-medium text-[#aaa398] transition-colors duration-150 hover:border-[#e5484d]/30 hover:text-[#f2a2a5]"
-            title="Delete channel"
+            title="Суваг устгах"
           >
             <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-            <span className="hidden sm:inline">Delete channel</span>
+            <span className="hidden sm:inline">Суваг устгах</span>
           </button>
         )}
       </header>
@@ -221,7 +221,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
             type="button"
             onClick={() => setError(null)}
             className="ml-3 flex h-6 w-6 items-center justify-center rounded hover:bg-[#e5484d]/15"
-            aria-label="Dismiss error"
+            aria-label="Алдааг хаах"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -236,7 +236,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       >
         {loading ? (
           <div className="flex h-full items-center justify-center text-sm text-[#8a847a]">
-            Loading messages
+            Зурвасуудыг ачаалж байна
           </div>
         ) : messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
@@ -244,10 +244,10 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
               #
             </div>
             <p className="text-sm font-medium text-[#efe9de]">
-              No messages in #{room.name} yet
+              #{room.name} сувагт зурвас алга
             </p>
             <p className="mt-1 text-xs tracking-[0.01em] text-[#8a847a]">
-              Write the first message below
+              Эхний зурвасаа доор бичнэ үү
             </p>
           </div>
         ) : (
@@ -291,7 +291,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                     {isGrouped ? (
                       <div className="w-9 shrink-0 pt-1 text-right font-mono text-xs text-[#8a847a] tabular-nums opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                         {msgDate
-                          ? msgDate.toLocaleTimeString([], {
+                          ? msgDate.toLocaleTimeString('mn-MN', {
                               hour: '2-digit',
                               minute: '2-digit',
                             })
@@ -346,7 +346,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                               disabled={savingEdit}
                               onClick={() => void handleSaveEdit(msg.id)}
                               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#efe9de] text-[#12110f] transition-colors duration-150 hover:bg-[#e3dbcd]"
-                              aria-label="Save edit"
+                              aria-label="Засвар хадгалах"
                             >
                               <Check className="h-4 w-4" strokeWidth={1.5} />
                             </button>
@@ -354,7 +354,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                               type="button"
                               onClick={() => setEditingId(null)}
                               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#efe9de]/[0.08] bg-[#262421] text-[#aaa398] transition-colors duration-150 hover:text-[#efe9de]"
-                              aria-label="Cancel edit"
+                              aria-label="Засвар цуцлах"
                             >
                               <X className="h-4 w-4" strokeWidth={1.5} />
                             </button>
@@ -363,11 +363,11 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                             <kbd className="rounded border border-[#efe9de]/[0.1] bg-[#262421] px-1 font-mono text-xs text-[#aaa398]">
                               Enter
                             </kbd>
-                            <span>save</span>
+                            <span>хадгалах</span>
                             <kbd className="rounded border border-[#efe9de]/[0.1] bg-[#262421] px-1 font-mono text-xs text-[#aaa398]">
                               Esc
                             </kbd>
-                            <span>cancel</span>
+                            <span>цуцлах</span>
                           </div>
                         </div>
                       ) : (
@@ -375,7 +375,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                           {msg.text}
                           {msg.editedAt && (
                             <span className="ml-2 font-mono text-xs text-[#8a847a]">
-                              edited
+                              зассан
                             </span>
                           )}
                         </p>
@@ -391,8 +391,8 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                             setEditingText(msg.text);
                           }}
                           className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
-                          title="Edit message"
-                          aria-label="Edit message"
+                          title="Зурвас засах"
+                          aria-label="Зурвас засах"
                         >
                           <Pencil className="h-4 w-4" strokeWidth={1.5} />
                         </button>
@@ -400,8 +400,8 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
                           type="button"
                           onClick={() => void handleDeleteMessage(msg.id)}
                           className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#e5484d]"
-                          title="Delete message"
-                          aria-label="Delete message"
+                          title="Зурвас устгах"
+                          aria-label="Зурвас устгах"
                         >
                           <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                         </button>
@@ -429,7 +429,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={`Message #${room.name}`}
+              placeholder={`#${room.name} сувагт бичих`}
               className="max-h-36 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none"
             />
             {draft.length > 1600 && (
@@ -441,7 +441,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
               type="submit"
               disabled={!draft.trim() || sending}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e07a3f] text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#ea894f] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#262421] disabled:text-[#8a847a]"
-              aria-label="Send message"
+              aria-label="Зурвас илгээх"
             >
               <ArrowUp className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -451,13 +451,13 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
               <kbd className="rounded border border-[#efe9de]/[0.08] bg-[#1c1a18] px-1 font-mono text-xs text-[#aaa398]">
                 Enter
               </kbd>
-              <span>send</span>
+              <span>илгээх</span>
             </span>
             <span className="inline-flex items-center gap-1">
               <kbd className="rounded border border-[#efe9de]/[0.08] bg-[#1c1a18] px-1 font-mono text-xs text-[#aaa398]">
                 Shift + Enter
               </kbd>
-              <span>new line</span>
+              <span>шинэ мөр</span>
             </span>
           </div>
         </div>

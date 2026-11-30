@@ -57,7 +57,7 @@ export default function App() {
           try {
             await setDoc(doc(db, 'rooms', 'general'), {
               name: 'general',
-              description: 'General channel for everyone on Herokis',
+              description: 'Бүгдэд зориулсан ерөнхий суваг',
               createdBy: user.uid,
               createdByName: getDisplayName(user),
               createdAt: serverTimestamp(),
@@ -124,7 +124,7 @@ export default function App() {
   if (authLoading) {
     return (
       <div className="flex h-full items-center justify-center bg-[#161513] text-sm text-[#8a847a]">
-        Connecting to Herokis
+        Herokis-тай холбогдож байна
       </div>
     );
   }
@@ -159,7 +159,7 @@ export default function App() {
             #
           </div>
           <p className="text-sm font-medium text-[#efe9de]">
-            {roomsLoading ? 'Loading channels' : 'No channels yet'}
+            {roomsLoading ? 'Сувгуудыг ачаалж байна' : 'Одоогоор суваг алга'}
           </p>
           {!roomsLoading && (
             <button
@@ -167,7 +167,7 @@ export default function App() {
               onClick={() => setCreateModalOpen(true)}
               className="mt-4 h-9 rounded-lg bg-[#efe9de] px-4 text-sm font-medium text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#e3dbcd] active:scale-[0.98]"
             >
-              New channel
+              Шинэ суваг
             </button>
           )}
         </div>

@@ -13,7 +13,7 @@ export function getDisplayName(user: Pick<User, 'displayName' | 'email' | 'isAno
   const name = user.displayName?.trim();
   if (name) return name.slice(0, 50);
   if (user.email) return user.email.split('@')[0].slice(0, 50);
-  return user.isAnonymous ? 'Guest' : 'User';
+  return user.isAnonymous ? 'Зочин' : 'Хэрэглэгч';
 }
 
 export function getInitials(name: string): string {
@@ -32,8 +32,8 @@ export function getAvatarSwatch(seed: string): string {
 }
 
 export function formatTime(date: Date | null | undefined): string {
-  if (!date) return 'Sending';
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (!date) return 'Илгээж байна';
+  return date.toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
 }
 
 export function formatDayLabel(date: Date): string {
@@ -41,7 +41,7 @@ export function formatDayLabel(date: Date): string {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const diffDays = Math.round((today.getTime() - target.getTime()) / 86_400_000);
-  if (diffDays === 0) return 'Today';
-  if (diffDays === 1) return 'Yesterday';
-  return date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+  if (diffDays === 0) return 'Өнөөдөр';
+  if (diffDays === 1) return 'Өчигдөр';
+  return date.toLocaleDateString('mn-MN', { month: 'short', day: 'numeric', year: 'numeric' });
 }

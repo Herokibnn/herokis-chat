@@ -14,7 +14,7 @@ const firebaseConfig = {
 
 if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) {
   throw new Error(
-    'Missing Firebase configuration. Check your VITE_FIREBASE_* environment variables.'
+    'Firebase тохиргоо дутуу байна. VITE_FIREBASE_* орчны хувьсагчаа шалгана уу.'
   );
 }
 

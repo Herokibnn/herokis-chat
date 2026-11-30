@@ -19,7 +19,7 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
     e.preventDefault();
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError('Channel name is required');
+      setError('Сувгийн нэр шаардлагатай');
       return;
     }
 
@@ -31,7 +31,7 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
       setDescription('');
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create channel');
+      setError(err instanceof Error ? err.message : 'Суваг үүсгэж чадсангүй');
     } finally {
       setBusy(false);
     }
@@ -41,12 +41,12 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div className="animate-enter w-full max-w-md rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-medium text-[#efe9de]">New channel</h2>
+          <h2 className="text-base font-medium text-[#efe9de]">Шинэ суваг</h2>
           <button
             type="button"
             onClick={onClose}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
-            aria-label="Close modal"
+            aria-label="Цонх хаах"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -61,7 +61,7 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-2 block text-xs font-medium text-[#aaa398]">
-              Channel name
+              Сувгийн нэр
             </label>
             <input
               type="text"
@@ -77,14 +77,14 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
 
           <div>
             <label className="mb-2 block text-xs font-medium text-[#aaa398]">
-              Topic
+              Сэдэв
             </label>
             <input
               type="text"
               maxLength={140}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Optional short description"
+              placeholder="Богино тайлбар (заавал биш)"
               className="h-10 w-full rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
             />
           </div>
@@ -95,14 +95,14 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
               onClick={onClose}
               className="h-9 rounded-lg border border-[#efe9de]/[0.08] bg-[#262421] px-4 text-sm font-medium text-[#efe9de] transition-colors duration-150 hover:bg-[#2f2c28]"
             >
-              Cancel
+              Болих
             </button>
             <button
               type="submit"
               disabled={busy}
               className="h-9 rounded-lg bg-[#efe9de] px-4 text-sm font-medium text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#e3dbcd] active:scale-[0.98] disabled:opacity-60"
             >
-              {busy ? 'Creating' : 'Create channel'}
+              {busy ? 'Үүсгэж байна' : 'Суваг үүсгэх'}
             </button>
           </div>
         </form>

@@ -74,7 +74,7 @@ export function Sidebar({
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-[#8a847a]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]" />
-                Online
+                Холбогдсон
               </span>
             </div>
           </div>
@@ -82,7 +82,7 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de] lg:hidden"
-            aria-label="Close sidebar"
+            aria-label="Хажуугийн самбар хаах"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -92,7 +92,7 @@ export function Sidebar({
         <div className="mt-6 mb-2 flex items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium tracking-[0.01em] text-[#8a847a]">
-              Channels
+              Сувгууд
             </span>
             <span className="font-mono text-xs text-[#8a847a] tabular-nums">
               {rooms.length}
@@ -102,10 +102,10 @@ export function Sidebar({
             type="button"
             onClick={onOpenCreateRoom}
             className="flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#aaa398] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
-            title="New channel"
+            title="Шинэ суваг"
           >
             <Plus className="h-4 w-4" strokeWidth={1.5} />
-            <span>New</span>
+            <span>Шинэ</span>
           </button>
         </div>
 
@@ -162,7 +162,7 @@ export function Sidebar({
                 type="submit"
                 disabled={savingName}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#efe9de] text-[#12110f] transition-colors duration-150 hover:bg-[#e3dbcd]"
-                aria-label="Save display name"
+                aria-label="Харагдах нэр хадгалах"
               >
                 <Check className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -173,7 +173,7 @@ export function Sidebar({
                   setDraftName(displayName);
                 }}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
-                aria-label="Cancel"
+                aria-label="Цуцлах"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -194,14 +194,14 @@ export function Sidebar({
                         setEditingName(true);
                       }}
                       className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
-                      title="Edit display name"
-                      aria-label="Edit display name"
+                      title="Нэр засах"
+                      aria-label="Нэр засах"
                     >
                       <Pencil className="h-4 w-4" strokeWidth={1.5} />
                     </button>
                   </div>
                   <p className="truncate text-xs tracking-[0.01em] text-[#8a847a]">
-                    {user.isAnonymous ? 'Guest session' : user.email ?? 'Signed in'}
+                    {user.isAnonymous ? 'Зочны хуралдаан' : user.email ?? 'Нэвтэрсэн'}
                   </p>
                 </div>
               </div>
@@ -210,8 +210,8 @@ export function Sidebar({
                 type="button"
                 onClick={() => signOut(auth)}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#e5484d]"
-                title="Sign out"
-                aria-label="Sign out"
+                title="Гарах"
+                aria-label="Гарах"
               >
                 <LogOut className="h-4 w-4" strokeWidth={1.5} />
               </button>

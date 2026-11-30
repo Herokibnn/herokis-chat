@@ -16,26 +16,26 @@ type AuthMode = 'signin' | 'signup';
 const PREVIEW_MESSAGES = [
   {
     id: '1',
-    initials: 'ML',
-    name: 'Maya Lin',
+    initials: 'МБ',
+    name: 'М. Болор',
     time: '09:14',
-    text: 'Moved the release notes to #general so everyone can review before noon.',
+    text: 'Шинэчилсэн тэмдэглэлийг #general сувагт орууллаа, үдээс өмнө шалгаарай.',
     swatch: 'bg-[#2d3832] text-[#dcebe2]',
   },
   {
     id: '2',
-    initials: 'DC',
-    name: 'Daniel Cho',
+    initials: 'ДТ',
+    name: 'Д. Тэмүүлэн',
     time: '09:16',
-    text: 'Read through them — auth rules and channel creation look solid.',
+    text: 'Харлаа, нэвтрэх эрх болон сувгийн тохиргоо хэвийн ажиллаж байна.',
     swatch: 'bg-[#2e353d] text-[#dce5ef]',
   },
   {
     id: '3',
-    initials: 'SP',
-    name: 'Samira Patel',
+    initials: 'СА',
+    name: 'С. Ану',
     time: '09:18',
-    text: 'I will open #design-review right after standup for final copy checks.',
+    text: 'Уулзалтын дараа #design-review сувгийг нээгээд эцсийн хяналтаа хийе.',
     swatch: 'bg-[#3b332b] text-[#efe9de]',
   },
 ];
@@ -46,21 +46,21 @@ function formatAuthError(err: unknown): string {
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
-      return 'Invalid email or password';
+      return 'Имэйл эсвэл нууц үг буруу байна';
     case 'auth/email-already-in-use':
-      return 'An account with this email already exists';
+      return 'Энэ имэйлээр бүртгэл үүссэн байна';
     case 'auth/weak-password':
-      return 'Password must be at least 6 characters';
+      return 'Нууц үг дор хаяж 6 тэмдэгттэй байна';
     case 'auth/invalid-email':
-      return 'Enter a valid email address';
+      return 'Хүчинтэй имэйл хаяг оруулна уу';
     case 'auth/popup-closed-by-user':
-      return 'Google sign-in popup closed before completing';
+      return 'Google нэвтрэх цонх дуусаагүй байхад хаагдлаа';
     case 'auth/unauthorized-domain':
-      return 'This domain is not authorized in Firebase Auth settings';
+      return 'Энэ домэйн Firebase Auth дээр зөвшөөрөгдөөгүй байна';
     case 'auth/operation-not-allowed':
-      return 'This sign-in method is not enabled in Firebase Authentication';
+      return 'Энэ нэвтрэх арга Firebase Authentication дээр идэвхжээгүй байна';
     default:
-      return err instanceof Error ? err.message : 'Authentication failed';
+      return err instanceof Error ? err.message : 'Нэвтрэхэд алдаа гарлаа';
   }
 }
 
@@ -87,7 +87,7 @@ export function AuthView() {
       if (mode === 'signup') {
         const trimmedName = displayName.trim();
         if (!trimmedName) {
-          setError('Enter a display name');
+          setError('Харагдах нэрээ оруулна уу');
           setBusy(false);
           return;
         }
@@ -131,7 +131,7 @@ export function AuthView() {
     setBusy(true);
     try {
       const cred = await signInAnonymously(auth);
-      const nickname = guestName.trim() || `Guest-${cred.user.uid.slice(0, 4)}`;
+      const nickname = guestName.trim() || `Зочин-${cred.user.uid.slice(0, 4)}`;
       await updateProfile(cred.user, { displayName: nickname.slice(0, 50) });
     } catch (err) {
       setError(formatAuthError(err));
@@ -153,10 +153,10 @@ export function AuthView() {
           </div>
 
           <h1 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#efe9de]">
-            Focused topic rooms for your group
+            Багийнхандаа зориулсан сэдвийн сувгууд
           </h1>
           <p className="mt-2 text-sm leading-5 text-[#aaa398]">
-            Sign in to read channels, create rooms, and message in real time
+            Сувагт нэгдэж, өрөө үүсгэн, бодит цагаар харилцана уу
           </p>
 
           {error && (
@@ -190,12 +190,12 @@ export function AuthView() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                 />
               </svg>
-              <span>Continue with Google</span>
+              <span>Google-ээр нэвтрэх</span>
             </button>
 
             <div className="flex items-center gap-3 text-xs text-[#8a847a]">
               <div className="h-px flex-1 bg-[#efe9de]/[0.08]" />
-              <span>or use email</span>
+              <span>эсвэл имэйлээр</span>
               <div className="h-px flex-1 bg-[#efe9de]/[0.08]" />
             </div>
 
@@ -213,7 +213,7 @@ export function AuthView() {
                       : 'text-[#8a847a] hover:text-[#efe9de]'
                   }`}
                 >
-                  Sign in
+                  Нэвтрэх
                 </button>
                 <button
                   type="button"
@@ -227,7 +227,7 @@ export function AuthView() {
                       : 'text-[#8a847a] hover:text-[#efe9de]'
                   }`}
                 >
-                  Create account
+                  Бүртгүүлэх
                 </button>
               </div>
 
@@ -235,7 +235,7 @@ export function AuthView() {
                 {mode === 'signup' && (
                   <div>
                     <label className="mb-1 block text-xs font-medium text-[#aaa398]">
-                      Display name
+                      Харагдах нэр
                     </label>
                     <input
                       type="text"
@@ -243,7 +243,7 @@ export function AuthView() {
                       maxLength={50}
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
-                      placeholder="Alex Rivera"
+                      placeholder="Б. Тэмүүлэн"
                       className="h-10 w-full rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
                     />
                   </div>
@@ -251,21 +251,21 @@ export function AuthView() {
 
                 <div>
                   <label className="mb-1 block text-xs font-medium text-[#aaa398]">
-                    Email
+                    Имэйл
                   </label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder="name@example.com"
                     className="h-10 w-full rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
                   />
                 </div>
 
                 <div>
                   <label className="mb-1 block text-xs font-medium text-[#aaa398]">
-                    Password
+                    Нууц үг
                   </label>
                   <input
                     type="password"
@@ -273,7 +273,7 @@ export function AuthView() {
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="6+ characters"
+                    placeholder="6+ тэмдэгт"
                     className="h-10 w-full rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
                   />
                 </div>
@@ -283,7 +283,7 @@ export function AuthView() {
                   disabled={busy}
                   className="h-10 w-full rounded-lg bg-[#efe9de] px-4 text-sm font-medium text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#e3dbcd] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {mode === 'signup' ? 'Create account' : 'Sign in'}
+                  {mode === 'signup' ? 'Бүртгүүлэх' : 'Нэвтрэх'}
                 </button>
               </form>
             </div>
@@ -294,7 +294,7 @@ export function AuthView() {
                 maxLength={50}
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Guest nickname"
+                placeholder="Зочны нэр"
                 className="h-9 min-w-0 flex-1 rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
               />
               <button
@@ -302,7 +302,7 @@ export function AuthView() {
                 disabled={busy}
                 className="h-9 shrink-0 rounded-lg border border-[#efe9de]/[0.08] bg-[#262421] px-4 text-sm font-medium text-[#efe9de] transition-[background-color,transform] duration-150 hover:bg-[#2f2c28] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Guest access
+                Зочноор орох
               </button>
             </form>
           </div>
@@ -318,7 +318,7 @@ export function AuthView() {
                   <span className="h-2 w-2 rounded-full bg-[#4cc38a]" />
                   <span className="text-xs font-medium text-[#aaa398]">Herokis</span>
                 </div>
-                <div className="mb-2 text-xs font-medium text-[#8a847a]">Channels</div>
+                <div className="mb-2 text-xs font-medium text-[#8a847a]">Сувгууд</div>
                 <div className="space-y-1">
                   <div className="flex h-8 items-center gap-2 rounded-lg bg-[#262421] px-2 text-sm text-[#efe9de]">
                     <span className="font-mono text-xs text-[#e07a3f]">#</span>
@@ -342,7 +342,7 @@ export function AuthView() {
                     <span className="font-mono text-sm text-[#e07a3f]">#</span>
                     <span className="text-sm font-medium text-[#efe9de]">general</span>
                   </div>
-                  <span className="font-mono text-xs text-[#8a847a] tabular-nums">3 active</span>
+                  <span className="font-mono text-xs text-[#8a847a] tabular-nums">3 идэвхтэй</span>
                 </div>
 
                 <div className="space-y-5 p-5">
@@ -370,7 +370,7 @@ export function AuthView() {
 
                 <div className="border-t border-[#efe9de]/[0.08] p-4">
                   <div className="flex h-10 items-center justify-between rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3">
-                    <span className="text-xs text-[#8a847a]">Message #general</span>
+                    <span className="text-xs text-[#8a847a]">#general сувагт бичих</span>
                     <kbd className="rounded border border-[#efe9de]/[0.08] bg-[#262421] px-1 font-mono text-xs text-[#aaa398]">
                       Enter
                     </kbd>

@@ -145,27 +145,20 @@ export function AuthView() {
       <div className="animate-enter grid w-full max-w-5xl items-center gap-12 lg:grid-cols-12">
         {/* Auth Column */}
         <div className="mx-auto w-full max-w-md lg:col-span-5 lg:mx-0">
-          <div className="mb-8 flex items-center gap-3">
+          <div className="mb-6 flex items-center gap-3">
             <BrandMark className="h-5 w-5 shrink-0" />
             <span className="text-base font-medium tracking-[-0.01em] text-[#efe9de]">
               Herokis
             </span>
           </div>
 
-          <h1 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#efe9de]">
-            Багийнхандаа зориулсан сэдвийн сувгууд
-          </h1>
-          <p className="mt-2 text-sm leading-5 text-[#aaa398]">
-            Сувагт нэгдэж, өрөө үүсгэн, бодит цагаар харилцана уу
-          </p>
-
           {error && (
-            <div className="mt-6 rounded-lg border border-[#e5484d]/25 bg-[#e5484d]/10 px-3 py-2 text-xs text-[#f2a2a5]">
+            <div className="mb-4 rounded-lg border border-[#e5484d]/25 bg-[#e5484d]/10 px-3 py-2 text-xs text-[#f2a2a5]">
               {error}
             </div>
           )}
 
-          <div className="mt-6 space-y-4">
+          <div className="space-y-4">
             <button
               type="button"
               onClick={handleGoogleSignIn}

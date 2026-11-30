@@ -12,7 +12,7 @@ import {
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { Check, Hash, Menu, Pencil, Send, Trash2, X } from 'lucide-react';
+import { ArrowUp, Check, Menu, Pencil, Trash2, X } from 'lucide-react';
 import { db } from '../firebase';
 import type { ChatMessage, ChatRoom } from '../types';
 import { formatDayLabel, formatTime, getDisplayName } from '../utils/user';
@@ -71,7 +71,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
         setLoading(false);
       },
       (err) => {
-        setError(err.message || 'Unable to load messages.');
+        setError(err.message || 'Unable to load messages');
         setLoading(false);
       }
     );
@@ -127,7 +127,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       await batch.commit();
     } catch (err) {
       setDraft(clampedText);
-      setError(err instanceof Error ? err.message : 'Failed to send message.');
+      setError(err instanceof Error ? err.message : 'Failed to send message');
     } finally {
       setSending(false);
     }
@@ -157,7 +157,7 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       setEditingId(null);
       setEditingText('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to edit message.');
+      setError(err instanceof Error ? err.message : 'Failed to edit message');
     } finally {
       setSavingEdit(false);
     }
@@ -167,34 +167,36 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
     try {
       await deleteDoc(doc(db, 'rooms', room.id, 'messages', messageId));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to delete message.');
+      setError(err instanceof Error ? err.message : 'Failed to delete message');
     }
   }
 
   const canDeleteRoom = room.createdBy === user.uid && room.id !== 'general';
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-slate-950">
+    <div className="flex min-w-0 flex-1 flex-col bg-[#161513]">
       {/* Header */}
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-800/80 bg-slate-900/60 px-4 backdrop-blur">
+      <header className="flex h-16 shrink-0 items-center justify-between border-b border-[#efe9de]/[0.08] px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onOpenSidebar}
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 lg:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#aaa398] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de] lg:hidden"
             aria-label="Open channels"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-4 w-4" strokeWidth={1.5} />
           </button>
 
-          <div className="flex min-w-0 items-center gap-2">
-            <Hash className="h-5 w-5 shrink-0 text-indigo-400" />
-            <div className="min-w-0">
-              <h2 className="truncate text-base font-semibold text-white">{room.name}</h2>
-              {room.description && (
-                <p className="truncate text-xs text-slate-400">{room.description}</p>
-              )}
-            </div>
+          <div className="flex min-w-0 items-baseline gap-3">
+            <h1 className="flex items-baseline gap-2 truncate text-base font-medium text-[#efe9de]">
+              <span className="font-mono text-[#e07a3f]">#</span>
+              <span className="truncate">{room.name}</span>
+            </h1>
+            {room.description && (
+              <p className="hidden truncate text-sm text-[#8a847a] sm:block">
+                {room.description}
+              </p>
+            )}
           </div>
         </div>
 
@@ -202,26 +204,26 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
           <button
             type="button"
             onClick={() => void onDeleteRoom(room.id)}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300"
-            title="Delete room"
+            className="flex h-8 items-center gap-2 rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3 text-xs font-medium text-[#aaa398] transition-colors duration-150 hover:border-[#e5484d]/30 hover:text-[#f2a2a5]"
+            title="Delete channel"
           >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Delete room</span>
+            <Trash2 className="h-4 w-4" strokeWidth={1.5} />
+            <span className="hidden sm:inline">Delete channel</span>
           </button>
         )}
       </header>
 
       {/* Error banner */}
       {error && (
-        <div className="mx-4 mt-3 flex items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-200">
+        <div className="mx-6 mt-4 flex items-center justify-between rounded-lg border border-[#e5484d]/25 bg-[#e5484d]/10 px-4 py-2 text-xs text-[#f2a2a5]">
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="ml-3 rounded p-0.5 hover:bg-rose-500/20"
+            className="ml-3 flex h-6 w-6 items-center justify-center rounded hover:bg-[#e5484d]/15"
             aria-label="Dismiss error"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
       )}
@@ -230,24 +232,26 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto px-4 py-5"
+        className="flex-1 overflow-y-auto px-6 py-6"
       >
         {loading ? (
-          <div className="flex h-full items-center justify-center text-sm text-slate-500">
-            Loading messages...
+          <div className="flex h-full items-center justify-center text-sm text-[#8a847a]">
+            Loading messages
           </div>
         ) : messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-indigo-400 ring-1 ring-slate-800">
-              <Hash className="h-6 w-6" />
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] font-mono text-base text-[#e07a3f]">
+              #
             </div>
-            <p className="text-sm font-medium text-slate-200">Welcome to #{room.name}</p>
-            <p className="mt-1 max-w-xs text-xs text-slate-500">
-              No messages here yet. Send the first message below!
+            <p className="text-sm font-medium text-[#efe9de]">
+              No messages in #{room.name} yet
+            </p>
+            <p className="mt-1 text-xs tracking-[0.01em] text-[#8a847a]">
+              Write the first message below
             </p>
           </div>
         ) : (
-          <div className="mx-auto max-w-4xl space-y-1">
+          <div className="mx-auto max-w-3xl space-y-1">
             {messages.map((msg, idx) => {
               const prev = idx > 0 ? messages[idx - 1] : null;
               const msgDate = msg.createdAt?.toDate() ?? null;
@@ -270,22 +274,22 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
               return (
                 <div key={msg.id}>
                   {showDayDivider && msgDate && (
-                    <div className="my-4 flex items-center gap-3">
-                      <div className="h-px flex-1 bg-slate-800/80" />
-                      <span className="rounded-full border border-slate-800 bg-slate-900 px-3 py-0.5 text-[11px] font-medium text-slate-400">
+                    <div className="my-6 flex items-center gap-3">
+                      <div className="h-px flex-1 bg-[#efe9de]/[0.08]" />
+                      <span className="font-mono text-xs text-[#8a847a] tabular-nums">
                         {formatDayLabel(msgDate)}
                       </span>
-                      <div className="h-px flex-1 bg-slate-800/80" />
+                      <div className="h-px flex-1 bg-[#efe9de]/[0.08]" />
                     </div>
                   )}
 
                   <div
-                    className={`group relative flex items-start gap-3 rounded-xl px-2.5 py-1 transition hover:bg-slate-900/70 ${
-                      isGrouped ? '' : 'mt-3 pt-1.5'
+                    className={`group relative flex items-start gap-3 rounded-lg px-3 py-1 transition-colors duration-150 hover:bg-[#1c1a18] ${
+                      isGrouped ? '' : 'mt-4 pt-2'
                     }`}
                   >
                     {isGrouped ? (
-                      <div className="w-9 shrink-0 pt-0.5 text-right text-[10px] text-slate-600 opacity-0 transition group-hover:opacity-100">
+                      <div className="w-9 shrink-0 pt-1 text-right font-mono text-xs text-[#8a847a] tabular-nums opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                         {msgDate
                           ? msgDate.toLocaleTimeString([], {
                               hour: '2-digit',
@@ -304,88 +308,102 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
 
                     <div className="min-w-0 flex-1">
                       {!isGrouped && (
-                        <div className="mb-0.5 flex items-baseline gap-2">
+                        <div className="mb-1 flex items-baseline gap-2">
                           <span
-                            className={`text-sm font-semibold ${
-                              isOwn ? 'text-indigo-300' : 'text-white'
+                            className={`text-sm font-medium ${
+                              isOwn ? 'text-[#e07a3f]' : 'text-[#efe9de]'
                             }`}
                           >
                             {msg.authorName}
                           </span>
-                          <span className="text-[11px] text-slate-500">
+                          <span className="font-mono text-xs text-[#8a847a] tabular-nums">
                             {formatTime(msgDate)}
                           </span>
                         </div>
                       )}
 
                       {isEditing ? (
-                        <div className="mt-1 flex items-center gap-2">
-                          <input
-                            type="text"
-                            maxLength={2000}
-                            autoFocus
-                            value={editingText}
-                            onChange={(e) => setEditingText(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault();
-                                void handleSaveEdit(msg.id);
-                              } else if (e.key === 'Escape') {
-                                setEditingId(null);
-                              }
-                            }}
-                            className="min-w-0 flex-1 rounded-lg border border-indigo-500/60 bg-slate-900 px-3 py-1.5 text-sm text-white outline-none"
-                          />
-                          <button
-                            type="button"
-                            disabled={savingEdit}
-                            onClick={() => void handleSaveEdit(msg.id)}
-                            className="rounded-lg bg-indigo-600 p-1.5 text-white hover:bg-indigo-500"
-                            aria-label="Save edit"
-                          >
-                            <Check className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setEditingId(null)}
-                            className="rounded-lg bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700"
-                            aria-label="Cancel edit"
-                          >
-                            <X className="h-4 w-4" />
-                          </button>
+                        <div className="mt-1 space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              maxLength={2000}
+                              autoFocus
+                              value={editingText}
+                              onChange={(e) => setEditingText(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  e.preventDefault();
+                                  void handleSaveEdit(msg.id);
+                                } else if (e.key === 'Escape') {
+                                  setEditingId(null);
+                                }
+                              }}
+                              className="h-9 min-w-0 flex-1 rounded-lg border border-[#e07a3f] bg-[#12110f] px-3 text-sm text-[#efe9de] outline-none"
+                            />
+                            <button
+                              type="button"
+                              disabled={savingEdit}
+                              onClick={() => void handleSaveEdit(msg.id)}
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#efe9de] text-[#12110f] transition-colors duration-150 hover:bg-[#e3dbcd]"
+                              aria-label="Save edit"
+                            >
+                              <Check className="h-4 w-4" strokeWidth={1.5} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingId(null)}
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#efe9de]/[0.08] bg-[#262421] text-[#aaa398] transition-colors duration-150 hover:text-[#efe9de]"
+                              aria-label="Cancel edit"
+                            >
+                              <X className="h-4 w-4" strokeWidth={1.5} />
+                            </button>
+                          </div>
+                          <div className="flex items-center gap-2 text-xs text-[#8a847a]">
+                            <kbd className="rounded border border-[#efe9de]/[0.1] bg-[#262421] px-1 font-mono text-xs text-[#aaa398]">
+                              Enter
+                            </kbd>
+                            <span>save</span>
+                            <kbd className="rounded border border-[#efe9de]/[0.1] bg-[#262421] px-1 font-mono text-xs text-[#aaa398]">
+                              Esc
+                            </kbd>
+                            <span>cancel</span>
+                          </div>
                         </div>
                       ) : (
-                        <p className="break-words whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+                        <p className="break-words whitespace-pre-wrap text-[15px] leading-[22px] text-[#efe9de]/95">
                           {msg.text}
                           {msg.editedAt && (
-                            <span className="ml-1.5 text-[10px] text-slate-500">(edited)</span>
+                            <span className="ml-2 font-mono text-xs text-[#8a847a]">
+                              edited
+                            </span>
                           )}
                         </p>
                       )}
                     </div>
 
                     {isOwn && !isEditing && (
-                      <div className="flex shrink-0 items-center gap-1 opacity-0 transition group-hover:opacity-100">
+                      <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                         <button
                           type="button"
                           onClick={() => {
                             setEditingId(msg.id);
                             setEditingText(msg.text);
                           }}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
                           title="Edit message"
                           aria-label="Edit message"
                         >
-                          <Pencil className="h-3.5 w-3.5" />
+                          <Pencil className="h-4 w-4" strokeWidth={1.5} />
                         </button>
                         <button
                           type="button"
                           onClick={() => void handleDeleteMessage(msg.id)}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-rose-400"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#e5484d]"
                           title="Delete message"
                           aria-label="Delete message"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                         </button>
                       </div>
                     )}
@@ -401,29 +419,47 @@ export function ChatRoomView({ room, user, onOpenSidebar, onDeleteRoom }: ChatRo
       {/* Composer */}
       <form
         onSubmit={handleSubmit}
-        className="shrink-0 border-t border-slate-800/80 bg-slate-900/50 px-4 py-3"
+        className="shrink-0 border-t border-[#efe9de]/[0.08] px-6 py-4"
       >
-        <div className="mx-auto flex max-w-4xl items-end gap-2 rounded-2xl border border-slate-800 bg-slate-900 px-3 py-2 focus-within:border-indigo-500/70">
-          <textarea
-            rows={1}
-            maxLength={2000}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={`Message #${room.name} (Enter to send, Shift+Enter for newline)`}
-            className="max-h-36 min-h-[38px] flex-1 resize-none bg-transparent py-1.5 text-sm text-white placeholder-slate-500 outline-none"
-          />
-          {draft.length > 1600 && (
-            <span className="pb-2 text-[11px] text-slate-400">{draft.length}/2000</span>
-          )}
-          <button
-            type="submit"
-            disabled={!draft.trim() || sending}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
-            aria-label="Send message"
-          >
-            <Send className="h-4 w-4" />
-          </button>
+        <div className="mx-auto max-w-3xl">
+          <div className="flex items-end gap-2 rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-2 transition-colors duration-150 focus-within:border-[#efe9de]/[0.2]">
+            <textarea
+              rows={1}
+              maxLength={2000}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={`Message #${room.name}`}
+              className="max-h-36 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none"
+            />
+            {draft.length > 1600 && (
+              <span className="pb-2 font-mono text-xs text-[#8a847a] tabular-nums">
+                {draft.length}/2000
+              </span>
+            )}
+            <button
+              type="submit"
+              disabled={!draft.trim() || sending}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e07a3f] text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#ea894f] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#262421] disabled:text-[#8a847a]"
+              aria-label="Send message"
+            >
+              <ArrowUp className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
+          <div className="mt-2 hidden items-center justify-end gap-3 text-xs text-[#8a847a] sm:flex">
+            <span className="inline-flex items-center gap-1">
+              <kbd className="rounded border border-[#efe9de]/[0.08] bg-[#1c1a18] px-1 font-mono text-xs text-[#aaa398]">
+                Enter
+              </kbd>
+              <span>send</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="rounded border border-[#efe9de]/[0.08] bg-[#1c1a18] px-1 font-mono text-xs text-[#aaa398]">
+                Shift + Enter
+              </kbd>
+              <span>new line</span>
+            </span>
+          </div>
         </div>
       </form>
     </div>

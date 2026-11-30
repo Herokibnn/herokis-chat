@@ -11,7 +11,6 @@ import {
   serverTimestamp,
   setDoc,
 } from 'firebase/firestore';
-import { MessageSquare } from 'lucide-react';
 import { auth, db } from './firebase';
 import type { ChatRoom } from './types';
 import { getDisplayName } from './utils/user';
@@ -58,7 +57,7 @@ export default function App() {
           try {
             await setDoc(doc(db, 'rooms', 'general'), {
               name: 'general',
-              description: 'General hangout for everyone on Herokis Chat',
+              description: 'General channel for everyone on Herokis',
               createdBy: user.uid,
               createdByName: getDisplayName(user),
               createdAt: serverTimestamp(),
@@ -124,8 +123,8 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <div className="flex h-full items-center justify-center bg-slate-950 text-sm text-slate-400">
-        Connecting to Herokis Chat...
+      <div className="flex h-full items-center justify-center bg-[#161513] text-sm text-[#8a847a]">
+        Connecting to Herokis
       </div>
     );
   }
@@ -135,7 +134,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-full overflow-hidden bg-slate-950 text-slate-100">
+    <div className="flex h-full overflow-hidden bg-[#161513] text-[#efe9de]">
       <Sidebar
         user={user}
         rooms={rooms}
@@ -156,19 +155,19 @@ export default function App() {
         />
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-indigo-400 ring-1 ring-slate-800">
-            <MessageSquare className="h-6 w-6" />
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] font-mono text-base text-[#e07a3f]">
+            #
           </div>
-          <p className="text-sm font-medium text-slate-200">
-            {roomsLoading ? 'Loading channels...' : 'No channels available'}
+          <p className="text-sm font-medium text-[#efe9de]">
+            {roomsLoading ? 'Loading channels' : 'No channels yet'}
           </p>
           {!roomsLoading && (
             <button
               type="button"
               onClick={() => setCreateModalOpen(true)}
-              className="mt-3 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+              className="mt-4 h-9 rounded-lg bg-[#efe9de] px-4 text-sm font-medium text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#e3dbcd] active:scale-[0.98]"
             >
-              Create First Channel
+              New channel
             </button>
           )}
         </div>

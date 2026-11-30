@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import type { User } from 'firebase/auth';
 import { updateProfile, signOut } from 'firebase/auth';
-import { Check, Hash, LogOut, MessageSquare, Pencil, Plus, X } from 'lucide-react';
+import { Check, LogOut, Pencil, Plus, X } from 'lucide-react';
 import { auth } from '../firebase';
 import type { ChatRoom } from '../types';
 import { getDisplayName } from '../utils/user';
 import { Avatar } from './Avatar';
+import { BrandMark } from './BrandMark';
 
 interface SidebarProps {
   user: User;
@@ -59,48 +60,57 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-slate-800/80 bg-slate-900 transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col border-r border-[#efe9de]/[0.08] bg-[#12110f] transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-800/80 px-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/30">
-              <MessageSquare className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-sm font-bold tracking-tight text-white">Herokis Chat</div>
-              <div className="text-[11px] text-emerald-400">Live • Firestore</div>
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#efe9de]/[0.08] px-4">
+          <div className="flex items-center gap-3">
+            <BrandMark className="h-5 w-5 shrink-0" />
+            <div className="flex items-baseline gap-2">
+              <span className="text-base font-medium tracking-[-0.01em] text-[#efe9de]">
+                Herokis
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#8a847a]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]" />
+                Online
+              </span>
             </div>
           </div>
           <button
             type="button"
             onClick={onCloseMobile}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de] lg:hidden"
             aria-label="Close sidebar"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        {/* Rooms Header */}
-        <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
-            Channels ({rooms.length})
-          </span>
+        {/* Section Label */}
+        <div className="mt-6 mb-2 flex items-center justify-between px-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium tracking-[0.01em] text-[#8a847a]">
+              Channels
+            </span>
+            <span className="font-mono text-xs text-[#8a847a] tabular-nums">
+              {rooms.length}
+            </span>
+          </div>
           <button
             type="button"
             onClick={onOpenCreateRoom}
-            className="flex items-center gap-1 rounded-lg bg-slate-800 px-2 py-1 text-xs font-medium text-slate-200 transition hover:bg-indigo-600 hover:text-white"
+            className="flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#aaa398] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
+            title="New channel"
           >
-            <Plus className="h-3.5 w-3.5" />
-            New
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
+            <span>New</span>
           </button>
         </div>
 
         {/* Room List */}
-        <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 py-1">
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-4">
           {rooms.map((room) => {
             const isActive = room.id === activeRoomId;
             return (
@@ -111,52 +121,50 @@ export function Sidebar({
                   onSelectRoom(room.id);
                   onCloseMobile();
                 }}
-                className={`group flex w-full flex-col rounded-xl px-3 py-2.5 text-left transition ${
+                className={`flex h-9 w-full items-center gap-2 rounded-lg px-3 text-left transition-colors duration-150 ${
                   isActive
-                    ? 'bg-indigo-600/20 text-white ring-1 ring-indigo-500/40'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                    ? 'bg-[#262421] text-[#efe9de] shadow-[inset_0_1px_0_rgba(239,233,222,0.08)]'
+                    : 'text-[#aaa398] hover:bg-[#1c1a18] hover:text-[#efe9de]'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <Hash
-                    className={`h-4 w-4 shrink-0 ${
-                      isActive ? 'text-indigo-400' : 'text-slate-500 group-hover:text-slate-300'
-                    }`}
-                  />
-                  <span className="truncate text-sm font-medium">{room.name}</span>
-                </div>
-                {room.lastMessageText ? (
-                  <p className="mt-1 truncate pl-6 text-xs text-slate-400">
-                    {room.lastMessageBy ? `${room.lastMessageBy}: ` : ''}
-                    {room.lastMessageText}
-                  </p>
-                ) : room.description ? (
-                  <p className="mt-1 truncate pl-6 text-xs text-slate-500">{room.description}</p>
-                ) : null}
+                <span
+                  className={`w-4 shrink-0 text-center font-mono text-sm ${
+                    isActive ? 'text-[#e07a3f]' : 'text-[#8a847a]'
+                  }`}
+                >
+                  #
+                </span>
+                <span className="truncate text-sm font-normal">{room.name}</span>
               </button>
             );
           })}
         </nav>
 
         {/* User Footer */}
-        <div className="shrink-0 border-t border-slate-800/80 bg-slate-950/50 p-3">
+        <div className="shrink-0 border-t border-[#efe9de]/[0.08] p-3">
           {editingName ? (
-            <form onSubmit={handleSaveName} className="flex items-center gap-1.5">
+            <form onSubmit={handleSaveName} className="flex items-center gap-2">
               <input
                 type="text"
                 maxLength={50}
                 autoFocus
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}
-                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white outline-none focus:border-indigo-500"
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setEditingName(false);
+                    setDraftName(displayName);
+                  }
+                }}
+                className="h-8 min-w-0 flex-1 rounded-lg border border-[#efe9de]/[0.14] bg-[#1c1a18] px-2 text-sm text-[#efe9de] outline-none focus:border-[#e07a3f]"
               />
               <button
                 type="submit"
                 disabled={savingName}
-                className="rounded-lg bg-indigo-600 p-1.5 text-white hover:bg-indigo-500"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#efe9de] text-[#12110f] transition-colors duration-150 hover:bg-[#e3dbcd]"
                 aria-label="Save display name"
               >
-                <Check className="h-3.5 w-3.5" />
+                <Check className="h-4 w-4" strokeWidth={1.5} />
               </button>
               <button
                 type="button"
@@ -164,33 +172,35 @@ export function Sidebar({
                   setEditingName(false);
                   setDraftName(displayName);
                 }}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
                 aria-label="Cancel"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </form>
           ) : (
             <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <Avatar name={displayName} photoUrl={user.photoURL ?? ''} uid={user.uid} size="md" />
+              <div className="flex min-w-0 items-center gap-3">
+                <Avatar name={displayName} photoUrl={user.photoURL ?? ''} uid={user.uid} size="sm" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <span className="truncate text-sm font-medium text-white">{displayName}</span>
+                    <span className="truncate text-sm font-medium text-[#efe9de]">
+                      {displayName}
+                    </span>
                     <button
                       type="button"
                       onClick={() => {
                         setDraftName(displayName);
                         setEditingName(true);
                       }}
-                      className="rounded p-0.5 text-slate-500 transition hover:bg-slate-800 hover:text-slate-200"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
                       title="Edit display name"
                       aria-label="Edit display name"
                     >
-                      <Pencil className="h-3 w-3" />
+                      <Pencil className="h-4 w-4" strokeWidth={1.5} />
                     </button>
                   </div>
-                  <p className="truncate text-[11px] text-slate-400">
+                  <p className="truncate text-xs tracking-[0.01em] text-[#8a847a]">
                     {user.isAnonymous ? 'Guest session' : user.email ?? 'Signed in'}
                   </p>
                 </div>
@@ -199,11 +209,11 @@ export function Sidebar({
               <button
                 type="button"
                 onClick={() => signOut(auth)}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-rose-400"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#e5484d]"
                 title="Sign out"
                 aria-label="Sign out"
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
           )}

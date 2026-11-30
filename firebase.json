@@ -1,0 +1,20 @@
+{
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Herokis Chat",
+        "supportEmail": "lhagvaaichinhorloo3@gmail.com",
+        "authorizedRedirectUris": [
+          "https://herokis.firebaseapp.com/__/auth/handler",
+          "http://localhost:5173"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

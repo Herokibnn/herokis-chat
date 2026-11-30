@@ -1,9 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   signInAnonymously,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   updateProfile,
 } from 'firebase/auth';
 import { MessageSquare, Sparkles, UserCheck } from 'lucide-react';
@@ -44,6 +46,12 @@ export function AuthView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    getRedirectResult(auth).catch((err) => {
+      setError(formatAuthError(err));
+    });
+  }, []);
+
   async function handleEmailSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
@@ -74,7 +82,17 @@ export function AuthView() {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      setError(formatAuthError(err));
+      const code = (err as { code?: string })?.code ?? '';
+      if (code === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr) {
+          setError(formatAuthError(redirectErr));
+        }
+      } else {
+        setError(formatAuthError(err));
+      }
     } finally {
       setBusy(false);
     }

@@ -19,7 +19,7 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
     e.preventDefault();
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError('Room name is required.');
+      setError('Channel name is required');
       return;
     }
 
@@ -31,37 +31,37 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
       setDescription('');
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create room.');
+      setError(err instanceof Error ? err.message : 'Could not create channel');
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-xs">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+      <div className="animate-enter w-full max-w-md rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-white">Create Chat Room</h2>
+          <h2 className="text-base font-medium text-[#efe9de]">New channel</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8a847a] transition-colors duration-150 hover:bg-[#262421] hover:text-[#efe9de]"
             aria-label="Close modal"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+          <div className="mb-4 rounded-lg border border-[#e5484d]/25 bg-[#e5484d]/10 px-3 py-2 text-xs text-[#f2a2a5]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Room Name
+            <label className="mb-2 block text-xs font-medium text-[#aaa398]">
+              Channel name
             </label>
             <input
               type="text"
@@ -70,22 +70,22 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. design-feedback"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500"
+              placeholder="design-review"
+              className="h-10 w-full rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Topic (optional)
+            <label className="mb-2 block text-xs font-medium text-[#aaa398]">
+              Topic
             </label>
             <input
               type="text"
               maxLength={140}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="What is this room about?"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500"
+              placeholder="Optional short description"
+              className="h-10 w-full rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] outline-none transition-colors duration-150 focus:border-[#e07a3f]"
             />
           </div>
 
@@ -93,16 +93,16 @@ export function CreateRoomModal({ open, onClose, onCreate }: CreateRoomModalProp
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
+              className="h-9 rounded-lg border border-[#efe9de]/[0.08] bg-[#262421] px-4 text-sm font-medium text-[#efe9de] transition-colors duration-150 hover:bg-[#2f2c28]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
+              className="h-9 rounded-lg bg-[#efe9de] px-4 text-sm font-medium text-[#12110f] transition-[background-color,transform] duration-150 hover:bg-[#e3dbcd] active:scale-[0.98] disabled:opacity-60"
             >
-              {busy ? 'Creating...' : 'Create Room'}
+              {busy ? 'Creating' : 'Create channel'}
             </button>
           </div>
         </form>

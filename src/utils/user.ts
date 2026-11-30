@@ -1,14 +1,12 @@
 import type { User } from 'firebase/auth';
 
-const AVATAR_COLORS = [
-  'bg-indigo-500',
-  'bg-emerald-500',
-  'bg-rose-500',
-  'bg-amber-500',
-  'bg-cyan-500',
-  'bg-violet-500',
-  'bg-fuchsia-500',
-  'bg-sky-500',
+const AVATAR_SWATCHES = [
+  'bg-[#3b332b] text-[#efe9de]',
+  'bg-[#2d3832] text-[#dcebe2]',
+  'bg-[#3c2f2d] text-[#f2deda]',
+  'bg-[#2e353d] text-[#dce5ef]',
+  'bg-[#3a362a] text-[#efe8d5]',
+  'bg-[#35303b] text-[#e7dff0]',
 ];
 
 export function getDisplayName(user: Pick<User, 'displayName' | 'email' | 'isAnonymous'>): string {
@@ -25,16 +23,16 @@ export function getInitials(name: string): string {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
-export function getAvatarColor(seed: string): string {
+export function getAvatarSwatch(seed: string): string {
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
     hash = (hash * 31 + seed.charCodeAt(i)) | 0;
   }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  return AVATAR_SWATCHES[Math.abs(hash) % AVATAR_SWATCHES.length];
 }
 
 export function formatTime(date: Date | null | undefined): string {
-  if (!date) return 'Sending...';
+  if (!date) return 'Sending';
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
